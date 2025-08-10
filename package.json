@@ -1,0 +1,48 @@
+{
+  "name": "shortcut-viewer",
+  "version": "1.0.0",
+  "description": "macOS Shortcut Viewer - Instant overlay for keyboard shortcuts",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --inspect",
+    "build": "electron-builder",
+    "dist": "npm run build -- --publish=never",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": ["macos", "shortcuts", "overlay", "productivity"],
+  "author": "ShortcutViewer",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "active-win": "^8.0.0",
+    "electron-localshortcut": "^3.2.1"
+  },
+  "build": {
+    "appId": "com.shortcutviewer.app",
+    "productName": "Shortcut Viewer",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSAppleEventsUsageDescription": "This app needs access to detect the active application for contextual shortcuts."
+      }
+    }
+  }
+} 

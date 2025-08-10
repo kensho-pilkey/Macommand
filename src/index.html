@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shortcut Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header with app name and search -->
+        <header class="header">
+            <div class="app-info">
+                <div class="app-name" id="currentApp">System</div>
+                <div class="app-subtitle">Keyboard Shortcuts</div>
+            </div>
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search shortcuts..." 
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+                <div class="search-hint">
+                    <span class="key">⌘/</span> to toggle • <span class="key">ESC</span> to close
+                </div>
+            </div>
+        </header>
+
+        <!-- Main shortcuts list -->
+        <main class="main-content">
+            <div class="shortcuts-container" id="shortcutsContainer">
+                <!-- Shortcuts will be dynamically populated here -->
+            </div>
+            
+            <!-- Empty state -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">🔍</div>
+                <div class="empty-text">No shortcuts found</div>
+                <div class="empty-hint">Try a different search term</div>
+            </div>
+        </main>
+
+        <!-- Footer with navigation hints -->
+        <footer class="footer">
+            <div class="navigation-hints">
+                <span class="hint">
+                    <span class="key">↑↓</span> Navigate
+                </span>
+                <span class="hint">
+                    <span class="key">⏎</span> Copy shortcut
+                </span>
+                <span class="hint">
+                    <span class="key">⌘C</span> Copy description
+                </span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="shortcuts-db.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html> 
